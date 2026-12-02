@@ -4,7 +4,7 @@
 //
 //   1. Browser pairing (the new default UX):
 //        $ arena-tunnel
-//        → prints a 6-char code, opens https://arena.adversario.cl/byoc2/connect?code=...
+//        → prints a 6-char code, opens https://arena.adversario.ai/byoc2/connect?code=...
 //        → user authorizes in the browser, binary polls /api/byoc2/pair/poll
 //        → creds are written to ~/.config/arena-tunnel/config.json (0600)
 //        → subsequent runs read that file and skip the browser flow.
@@ -53,7 +53,7 @@ var (
 	privKeyB64      = "" // peer (student) WG private key
 	serverPubKeyB64 = "" // arena WG server public key
 	tunnelIP        = "" // e.g. "10.201.0.5"
-	serverHost      = "wg-byoc.adversario.cl"
+	serverHost      = "wg-byoc.adversario.ai"
 	tunnelName      = "arena-tunnel"
 
 	// version is overridden via -ldflags -X main.version=...
@@ -62,7 +62,7 @@ var (
 
 // defaultArenaBaseURL is where the binary talks to the control plane
 // for pairing / status / logout. Override via --arena or ARENA_BYOC_URL.
-const defaultArenaBaseURL = "https://arena.adversario.cl"
+const defaultArenaBaseURL = "https://arena.adversario.ai"
 
 func b64ToHex(b64 string) (string, error) {
 	raw, err := base64.StdEncoding.DecodeString(b64)
@@ -727,7 +727,7 @@ func runConnect(ctx context.Context, rf *rootFlags, cfg *Config) int {
 	}
 	host := cfg.ServerHost
 	if host == "" {
-		host = serverHost // package default ("wg-byoc.adversario.cl")
+		host = serverHost // package default ("wg-byoc.adversario.ai")
 	}
 
 	privHex, err := b64ToHex(cfg.PrivateKey)
@@ -1252,7 +1252,7 @@ func main() {
 	// Recover from a previous unclean shutdown that left the kill
 	// switch armed. If the marker file exists, teardown fires before
 	// we do anything else — otherwise the student would be stuck
-	// unable to reach even arena.adversario.cl to redownload the CLI.
+	// unable to reach even arena.adversario.ai to redownload the CLI.
 	// No-op when nothing was armed. Runs unconditionally so it also
 	// heals a stale state from a version bump.
 	recoverKillSwitchIfLeftArmed()

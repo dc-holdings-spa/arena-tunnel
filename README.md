@@ -16,7 +16,7 @@
 
 `arena-tunnel` punches a WireGuard VPN through any HTTP/HTTPS path — including a free Cloudflare Tunnel. No VPS rental. No Cloudflare Spectrum. No vendor lock-in. Two small Go binaries, one cleanly defined wire protocol.
 
-Built for [Adversario Arena](https://arena.adversario.cl) — a Red Team training platform that needs a public ingress from student machines behind CGNAT. Released under AGPL-3.0 so anyone in the same boat can lift it for their own setup.
+Built for [Adversario Arena](https://arena.adversario.ai) — a Red Team training platform that needs a public ingress from student machines behind CGNAT. Released under AGPL-3.0 so anyone in the same boat can lift it for their own setup.
 
 ## Why
 
@@ -68,7 +68,7 @@ On first run (or after `pair`), the binary prints a code and URL:
   Arena BYOC2 — Pair this device
 ====================================================
   Code:    CBETQ3
-  URL:     https://arena.adversario.cl/byoc2/connect?code=CBETQ3
+  URL:     https://arena.adversario.ai/byoc2/connect?code=CBETQ3
   Open the URL in your browser, sign in, and click
   'Authorize this device' to continue.
 ====================================================
@@ -78,7 +78,7 @@ Open the URL, authorize, and the tunnel comes up automatically — no second com
 
 ```
 [+] arena-tunnel v1.1.0
-[+] WG up: tunnelIP=10.201.0.4 server=wg-byoc.adversario.cl local-udp-port=56096
+[+] WG up: tunnelIP=10.201.0.4 server=wg-byoc.adversario.ai local-udp-port=56096
 [+] identity: student@example.com
 [wss] connected
 
@@ -93,7 +93,7 @@ Open the URL, authorize, and the tunnel comes up automatically — no second com
 │  PORT             443                                        │
 ├──────────────────────────────────────────────────────────────┤
 │  // SNI / COBERTURA                                          │
-│  gateway-abc123.r.adversario.cl                              │
+│  gateway-abc123.r.adversario.ai                              │
 ├──────────────────────────────────────────────────────────────┤
 │  // HMAC COOKIE                                              │
 │  nombre           __arena_tenant                             │
@@ -200,7 +200,7 @@ Set via `go build -ldflags "-X main.X=Y"` for baked-credential binaries:
 main.privKeyB64        — client WG private key (base64)
 main.serverPubKeyB64   — server WG public key (base64)
 main.tunnelIP          — client tunnel IP (e.g. "10.201.0.4")
-main.serverHost        — WSS hostname (e.g. "wg-byoc.adversario.cl")
+main.serverHost        — WSS hostname (e.g. "wg-byoc.adversario.ai")
 main.version           — version string shown in logs + User-Agent
 main.tunnelName        — TUN interface name (default "arena-tunnel")
 ```
@@ -220,7 +220,7 @@ Full model in [SECURITY.md](SECURITY.md). Vulnerability reports: [security@adver
 
 ## Status
 
-`v1.1.0` — in production at [Adversario Arena](https://arena.adversario.cl) since June 2026, serving BYOC2-tier students daily. Wire protocol is stable as of `v1.0.0`.
+The tunnel serves BYOC2-tier students at [Adversario Arena](https://arena.adversario.ai). Wire protocol is stable as of `v1.0.0`.
 
 ## Contributing
 

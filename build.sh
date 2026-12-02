@@ -17,7 +17,7 @@
 #   echo -n "<priv-b64>" | ./build.sh <server-pub-b64> <tunnel-ip> <server-host> <goos> <goarch> <out>
 #
 # Example:
-#   echo -n "yA5R..." | ./build.sh "aRd6..." 10.201.0.5 wg-byoc.adversario.cl linux amd64 /tmp/arena-tunnel
+#   echo -n "yA5R..." | ./build.sh "aRd6..." 10.201.0.5 wg-byoc.adversario.ai linux amd64 /tmp/arena-tunnel
 
 set -euo pipefail
 

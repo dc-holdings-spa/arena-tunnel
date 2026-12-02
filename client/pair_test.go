@@ -14,7 +14,7 @@ func TestPairPollKeepsRequestContextAliveWhileReadingReadyResponse(t *testing.T)
 		TunnelIP:     "10.201.0.5",
 		PrivateKey:   "private-key",
 		ServerPubKey: "server-public-key",
-		ServerHost:   "wg-byoc.adversario.cl",
+		ServerHost:   "wg-byoc.adversario.ai",
 		UserEmail:    "student@example.com",
 	}
 
