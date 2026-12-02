@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [v1.3.2] — unreleased
+
+### Fixed
+
+- Fresh clients now pair against `https://arena.adversario.ai` and use
+  `wg-byoc.adversario.ai` by default. Existing paired profiles retain their
+  configured control-plane and WireGuard hosts.
+
 ## [v1.2.0] — 2026-10-21
 
 ### Changed

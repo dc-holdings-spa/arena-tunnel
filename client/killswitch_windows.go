@@ -12,7 +12,7 @@ package main
 //   3. traffic to the scenario VLAN CIDR (10.128.0.0/9)
 //   4. traffic to the local LAN CIDRs detected at install time
 //   5. traffic to the resolved IPs of the ARENA control-plane host + the
-//      Cloudflare edges backing wg-byoc.adversario.cl
+//      Cloudflare edges backing wg-byoc.adversario.ai
 //
 // The previous impl scoped a `-Program` block to arena-tunnel.exe only —
 // that blocked the tunnel client from talking to the LAN but left
@@ -47,7 +47,7 @@ const killSwitchGroup = "ArenaKillSwitch"
 // kill switch is armed. Presence-on-startup means the previous session
 // crashed without teardown and we have to unlock the student before
 // doing anything else — otherwise they are permanently locked out with
-// no way to reach arena.adversario.cl to redownload or ask for help.
+// no way to reach arena.adversario.ai to redownload or ask for help.
 func armedMarkerPath() string {
 	base, err := os.UserCacheDir()
 	if err != nil || base == "" {

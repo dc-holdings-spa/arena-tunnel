@@ -8,7 +8,7 @@ import (
 func TestRenderRemoteOperatorBanner(t *testing.T) {
 	state := &c2StateView{Byoc2: &c2StateSlotView{
 		TunnelIp:    "10.201.0.44",
-		CoverDomain: "student.r.adversario.cl",
+		CoverDomain: "student.r.adversario.ai",
 	}}
 	state.Managed = &struct {
 		C2 *struct {
@@ -31,7 +31,7 @@ func TestRenderRemoteOperatorBanner(t *testing.T) {
 		"ARENA // REMOTE OPERATOR",
 		"10.130.50.111:4321/adaptix-ts",
 		"arena-https (Arena)",
-		"student.r.adversario.cl",
+		"student.r.adversario.ai",
 	} {
 		if !strings.Contains(rendered, expected) {
 			t.Fatalf("banner missing %q:\n%s", expected, rendered)
