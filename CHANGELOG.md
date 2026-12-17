@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Windows `.exe` files now embed a version resource, the Adversario brand icon
+  and an application manifest, so Task Manager and Apps show "Arena Tunnel" by
+  Adversario instead of "Windows client". `ProductName` is "Adversario Arena",
+  `CompanyName` "Adversario", `LegalCopyright` "© 2026 DC Holdings SpA";
+  `FileVersion`/`ProductVersion` come from the release tag. The manifest keeps
+  `asInvoker`, declares per-monitor-v2 DPI awareness and Windows 10/11
+  compatibility.
+- `scripts/winres.sh` generates the resources with `go-winres`;
+  `scripts/verify-pe.py` and `make verify-windows-identity` check the built
+  binaries on Linux. `build.sh` embeds them in per-student Windows builds.
+  See `docs/windows-identity.md`.
+
 ## [v1.3.2] — unreleased
 
 ### Fixed

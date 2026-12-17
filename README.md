@@ -192,6 +192,10 @@ make build           # local platform
 make build-all       # all 5 platforms (writes to dist/)
 ```
 
+## Windows identity
+
+Windows binaries embed a version resource, icon and manifest ("Arena Tunnel" by Adversario, product "Adversario Arena"). See [docs/windows-identity.md](docs/windows-identity.md).
+
 ## Compile-time variables
 
 Set via `go build -ldflags "-X main.X=Y"` for baked-credential binaries:
