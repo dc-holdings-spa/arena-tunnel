@@ -91,6 +91,17 @@ func init() {
 EOF
 chmod 0600 "$GEN_FILE"
 
+if [ "$GOOS_" = "windows" ]; then
+    WINRES_VERSION="${ARENA_TUNNEL_VERSION:-$(git -C "$(dirname "${BASH_SOURCE[0]}")" describe --tags --always --dirty 2>/dev/null || echo dev)}"
+    if command -v "${GO_WINRES:-go-winres}" >/dev/null 2>&1; then
+        WINRES_TARGETS=client WINRES_CLIENT_DIR="$GEN_DIR" \
+            "$(dirname "${BASH_SOURCE[0]}")/scripts/winres.sh" "$WINRES_VERSION" "$GOARCH_" >&2
+    elif ! ls "$GEN_DIR"/rsrc_windows_*.syso >/dev/null 2>&1; then
+        echo "build.sh: windows build needs go-winres (or a pre-generated client/rsrc_windows_*.syso) to embed the version resource" >&2
+        exit 70
+    fi
+fi
+
 # Capture stderr so we can scrub it for the priv key before re-emitting.
 TMPERR="$(mktemp)"
 # Stack cleanup atop the WORKDIR trap.

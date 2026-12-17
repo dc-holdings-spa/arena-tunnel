@@ -1,4 +1,4 @@
-.PHONY: help build build-all clean fmt lint test release tag verify
+.PHONY: help build build-all clean fmt lint test release tag verify winres verify-windows-identity
 
 VERSION   ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 LDFLAGS   := -s -w -X main.version=$(VERSION)
@@ -15,7 +15,10 @@ build: ## build server + client for the current host
 	cd client && CGO_ENABLED=0 go build $(GOFLAGS) -ldflags "$(LDFLAGS)" -o ../$(DIST)/arena-tunnel-client ./...
 	@ls -lh $(DIST)/
 
-build-all: ## cross-compile all 5 target platforms
+winres: ## generate the Windows version resource, icon and manifest (.syso) from VERSION
+	./scripts/winres.sh $(VERSION) amd64
+
+build-all: winres ## cross-compile all 5 target platforms
 	@mkdir -p $(DIST)
 	@for p in $(PLATFORMS); do \
 	    os=$${p%-*}; arch=$${p#*-}; ext=""; \
@@ -47,8 +50,13 @@ verify: build-all ## smoke-verify each cross-compiled binary
 	    echo "OK $$f $$sz bytes"; \
 	done
 
+verify-windows-identity: build-all ## check the Windows .exe files carry the Adversario Arena version resource (needs: pip install pefile)
+	python3 ./scripts/verify-pe.py client $(VERSION) $(DIST)/arena-tunnel-client-windows-amd64.exe
+	python3 ./scripts/verify-pe.py server $(VERSION) $(DIST)/arena-tunnel-server-windows-amd64.exe
+
 clean: ## remove build artifacts
 	rm -rf $(DIST)
+	rm -f client/*.syso server/*.syso
 
 tag: ## create an annotated git tag from VERSION
 	@if [ "$(VERSION)" = "dev" ]; then echo "set VERSION=vX.Y.Z"; exit 1; fi
